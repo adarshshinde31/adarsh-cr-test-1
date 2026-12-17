@@ -7,3 +7,9 @@ func TestFixtureDeliverySlotsForEmptyInput(t *testing.T) {
 		t.Fatalf("empty batch produced %d delivery slots", got)
 	}
 }
+
+func TestFixtureDeliverySlotsForPartialBatch(t *testing.T) {
+	if got := fixtureDeliverySlots(7, 3); got != 3 {
+		t.Fatalf("partial batch produced %d delivery slots", got)
+	}
+}
