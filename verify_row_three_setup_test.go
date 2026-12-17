@@ -13,3 +13,9 @@ func TestFixtureDeliverySlotsForPartialBatch(t *testing.T) {
 		t.Fatalf("partial batch produced %d delivery slots", got)
 	}
 }
+
+func TestFixtureDeliverySlotsForSingleItem(t *testing.T) {
+	if got := fixtureDeliverySlots(1, 3); got != 1 {
+		t.Fatalf("single item produced %d delivery slots", got)
+	}
+}
