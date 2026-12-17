@@ -37,3 +37,21 @@ func TestFixtureCappedDeliverySlots(t *testing.T) {
 		})
 	}
 }
+
+func TestFixtureRemainingItems(t *testing.T) {
+	for _, test := range []struct {
+		name string
+		max  int
+		want int
+	}{
+		{"delivery paused", 0, 7},
+		{"two batches delivered", 2, 1},
+		{"all batches delivered", 3, 0},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			if got := fixtureRemainingItems(7, 3, test.max); got != test.want {
+				t.Fatalf("got %d remaining items, want %d", got, test.want)
+			}
+		})
+	}
+}
