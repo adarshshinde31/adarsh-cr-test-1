@@ -19,3 +19,21 @@ func TestFixtureDeliverySlotsForSingleItem(t *testing.T) {
 		t.Fatalf("single item produced %d delivery slots", got)
 	}
 }
+
+func TestFixtureCappedDeliverySlots(t *testing.T) {
+	for _, test := range []struct {
+		name string
+		max  int
+		want int
+	}{
+		{"zero available slots", 0, 0},
+		{"insufficient slots", 2, 2},
+		{"surplus slots", 5, 3},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			if got := fixtureCappedDeliverySlots(7, 3, test.max); got != test.want {
+				t.Fatalf("got %d delivery slots, want %d", got, test.want)
+			}
+		})
+	}
+}

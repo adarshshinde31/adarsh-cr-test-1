@@ -6,3 +6,14 @@ func fixtureDeliverySlots(items, batchSize int) int {
 	}
 	return 1 + (items-1)/batchSize
 }
+
+func fixtureCappedDeliverySlots(items, batchSize, maxSlots int) int {
+	if maxSlots <= 0 {
+		return 0
+	}
+	slots := fixtureDeliverySlots(items, batchSize)
+	if slots > maxSlots {
+		return maxSlots
+	}
+	return slots
+}
