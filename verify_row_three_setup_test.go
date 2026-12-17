@@ -55,3 +55,9 @@ func TestFixtureRemainingItems(t *testing.T) {
 		})
 	}
 }
+
+func TestFixtureRetainsItemsWhenBatchSizeIsInvalid(t *testing.T) {
+	if got := fixtureRemainingItems(7, 0, 2); got != 7 {
+		t.Fatalf("got %d remaining items, want 7", got)
+	}
+}
