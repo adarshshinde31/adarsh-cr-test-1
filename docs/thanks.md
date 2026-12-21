@@ -1,3 +1,3 @@
 # Acknowledgments
 
-Thank you to everyone who contributes to this project.
+Thank you to our contributors and maintainers.
