@@ -33,10 +33,25 @@ type flagPayload struct {
 }
 
 func (s *Server) list(w http.ResponseWriter, r *http.Request) {
+	values, filter := r.URL.Query()["enabled"]
+	if filter && (len(values) != 1 || (values[0] != "true" && values[0] != "false")) {
+		writeError(w, http.StatusBadRequest, errors.New("provide enabled exactly once as true or false"))
+		return
+	}
 	items, err := s.store.List(r.Context())
 	if err != nil {
 		writeError(w, http.StatusInternalServerError, err)
 		return
+	}
+	if filter {
+		want := values[0] == "true"
+		matches := make([]flags.FeatureFlag, 0)
+		for _, item := range items {
+			if item.Enabled == want {
+				matches = append(matches, item)
+			}
+		}
+		items = matches
 	}
 	writeJSON(w, http.StatusOK, items)
 }
