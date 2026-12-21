@@ -35,7 +35,7 @@ type flagPayload struct {
 func (s *Server) list(w http.ResponseWriter, r *http.Request) {
 	values, filter := r.URL.Query()["enabled"]
 	if filter && (len(values) != 1 || (values[0] != "true" && values[0] != "false")) {
-		writeError(w, http.StatusBadRequest, errors.New("enabled must be true or false"))
+		writeError(w, http.StatusBadRequest, errors.New("provide enabled exactly once as true or false"))
 		return
 	}
 	items, err := s.store.List(r.Context())
